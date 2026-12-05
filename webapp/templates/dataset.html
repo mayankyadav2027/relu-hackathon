@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | Relu Data Explorer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width">
+      <a class="back-link" href="{{ url_for('home') }}">Back to all datasets</a>
+      <p class="eyebrow">Relu Consultancy Challenge</p>
+      <h1>{{ title }}</h1>
+      <p class="intro">{{ description }}</p>
+    </div>
+  </header>
+
+  <main class="page-width">
+    {% if error %}
+      <p class="error-message">{{ error }} Run <code>py main.py</code> and refresh.</p>
+    {% else %}
+      <form class="search-form" method="get">
+        <label for="q">Search this dataset</label>
+        <div class="search-controls">
+          <input id="q" name="q" value="{{ search_text }}" placeholder="Enter a word or phrase">
+          <button type="submit">Search</button>
+          {% if search_text %}
+            <a href="{{ url_for('show_dataset', dataset_id=dataset_id) }}">Clear</a>
+          {% endif %}
+        </div>
+      </form>
+
+      <p class="result-count">{{ rows|length }} records shown</p>
+
+      {% if rows %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                {% for column in columns %}
+                  <th scope="col">{{ column }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in rows %}
+                <tr>
+                  {% for column in columns %}
+                    <td>{{ row.get(column, "") }}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty-message">No records match that search.</p>
+      {% endif %}
+    {% endif %}
+  </main>
+</body>
+</html>

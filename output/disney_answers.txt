@@ -1,0 +1,5 @@
+Pacific destination cruises: 0
+Total cruises: 149
+Holiday cruises: 37
+Cruises with more than 2 booking dates: 56
+Miami and London departure ports: 0

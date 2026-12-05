@@ -1,0 +1,6 @@
+beautifulsoup4>=4.12
+Flask>=3.0,<4.0
+gunicorn>=22.0,<24.0
+pandas>=2.2
+playwright>=1.48
+selenium>=4.54
